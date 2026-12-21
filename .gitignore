@@ -1,0 +1,15 @@
+# Upstream source clones (recreate them from the patches, see "For developers" in README.md)
+/api/
+/HKMP/
+
+# Original game files and build outputs: Team Cherry's files must never be uploaded
+/backup/
+/build/
+/dist/
+/tools/upstream/
+*.zip
+
+# Local tool state
+__pycache__/
+*.pyc
+.vs/

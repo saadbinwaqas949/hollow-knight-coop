@@ -1,0 +1,158 @@
+# Hollow Knight Co-op
+
+Play through Hollow Knight together over the internet, in **one shared world**.
+
+This is a co-op build of [HKMP](https://github.com/Extremelyd1/HKMP) (Hollow Knight Multiplayer), rebuilt for game version **1.5.68.11808**.
+
+## How it works
+
+- **The host** has the world. It's their save file: the map, the opened doors, the beaten bosses.
+- **Friends** walk into the host's world with their own knight.
+- **The host's game is also the "server".** It keeps the shared notebook of everything the group has found. When anyone picks up an ability, a mask shard, a charm or a map, the server writes it down and tells every other player: *"[Co-op] A teammate found Mothwing Cloak. You have it too!"* The item disappears from the room for the others.
+- **Some things stay yours:** your geo, health, soul, equipped charms, bench (where you respawn) and shade. If you die, you go back to *your* bench and leave *your* shade, like in the normal game.
+- **Enemies get tougher with company.** For every extra player in the same room, enemies have 60% more health. The host can change this.
+
+Nobody can play in the shared world while the host is offline: the world lives on the host's PC.
+
+---
+
+## Step 1: Install (every player, once)
+
+1. **Close Hollow Knight.**
+2. **Download the zip.** On this page, click **Releases** on the right, then click `HK-Coop-<version>.zip` to download it.
+3. **Unblock it.** Right-click the zip, choose **Properties**, tick **Unblock** at the bottom, and click **OK**. This stops Windows from blocking the installer.
+4. **Extract it.** Right-click the zip, choose **Extract All…**, then **Extract**. Any folder works.
+5. **Install.** Open the extracted folder and double-click **`Install.bat`**.
+   - It finds your game by itself. If it can't, it asks you to pick the Hollow Knight folder.
+   - It checks the game version, backs up your original game files and installs the mod.
+   - If Windows says *"Windows protected your PC"*, click **More info**, then **Run anyway**.
+   - If it says it can't change files, right-click `Install.bat` and choose **Run as administrator**.
+6. **Compare fingerprints.** At the end, the window shows a line like `Your co-op fingerprint: F48A924B`. **Everyone's fingerprint must be the same.** If one is different, that person has a different version.
+
+To check later, double-click **`Check Version.bat`**. To remove the mod, double-click **`Uninstall.bat`**: it puts your original game files back and never touches your saves.
+
+## Step 2: Connect your PCs (once)
+
+Your friends' games need a way to reach the host's PC over the internet. The easiest free way is **Tailscale**, which works like a private tunnel between your PCs.
+
+1. **Everyone:** install Tailscale from <https://tailscale.com/download> and sign in (a Google, Microsoft or GitHub account works).
+2. **Host:** open <https://login.tailscale.com/admin/machines>. Find your PC, click the **⋯** button next to it and choose **Share…**. Copy the invite link and send it to your friends.
+3. **Friends:** open the link and accept it. The host's PC now appears in your Tailscale.
+4. **Host:** find your Tailscale address. Click the Tailscale icon by the clock, or look at the admin page. It starts with **100.** (like `100.101.102.103`). Send it to your friends: **this is the IP they'll type in the game.**
+
+Other ways also work: ZeroTier, Radmin VPN, opening **UDP port 26950** on the host's router, or the host's local IP when you're on the same Wi-Fi.
+
+## Step 3: Host a game (the host)
+
+1. Start Hollow Knight. The main menu now has **Start Multiplayer**. Click it.
+2. **Username:** type a name, using only letters and numbers (up to 20). Example: `Knight1`.
+3. **Port:** type `26950`. Leave the IP box empty: the host doesn't need it.
+4. Click **Start Hosting**.
+5. Pick a save slot:
+   - **First time:** pick an **empty slot** ("New Game"). This becomes the co-op world.
+   - **Next times:** pick **that same slot** again to continue the world.
+6. The first time, Windows Firewall may ask about `hollow_knight.exe`. Tick **both** boxes (Private and Public) and click **Allow**. If you missed it, see *Troubleshooting*.
+7. You're in. Tell your friends you're online.
+
+## Step 4: Join the host (each friend)
+
+1. Start Hollow Knight and click **Start Multiplayer**.
+2. **Username:** your own name. **It must be different from everyone else's.**
+3. **IP Address:** the host's address from Step 2 (the `100.…` one).
+   After you type it and move the mouse away, the box shows **"Hidden"**. That's normal: it hides the address in case you're streaming.
+4. **Port:** `26950`.
+5. Click **Connect** once and wait a moment.
+6. You load straight into the host's world.
+   - **First time:** you start as a new knight at the beginning of the game, but with all the group's progress already unlocked. Use the Stag Stations the group has opened to catch up.
+   - **Next times:** you continue from your own bench.
+
+Your own save slots are never used while you're in someone else's world. The game keeps your copy in a hidden slot (`user.dat`).
+
+## While you play
+
+- **Chat:** press **T**, type, press **Enter**.
+- **`/coop`** in chat shows how many players are in your room and how much damage enemies take right now.
+- **Map:** your teammates show up on the map.
+- **Enemy health (host only):** type `/set enemyhp 100` for +100% per extra player, `/set enemyhp 0` to turn it off, or `/set enemyhp` to see the current value. You can also change it in **Options → Mods → HKMP → Server Settings**.
+- **PvP:** `/set pvp true` lets players hurt each other. It's off by default.
+- **Back up the world:** the host should copy their save now and then. It lives in `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight`, where `user1.dat` is slot 1, `user2.dat` is slot 2, and so on.
+
+## What is shared
+
+| Shared with everyone | Stays personal |
+| --- | --- |
+| Abilities (dash, claw, wings, crystal heart, tear, shade cloak…), spells, nail arts, Dream Nail | Geo |
+| Masks, mask shards, soul vessels and fragments, nail upgrades | Current health and soul |
+| Owned charms, charm notches, keys, Pale Ore, Rancid Eggs, relics | Equipped charms |
+| Maps, map pins and markers, lantern, tram pass, Hunter's Journal | Your bench (respawn point) |
+| The world: doors, shortcuts, levers, beaten bosses, stag stations, tolls | Your shade, and where you are |
+
+## Troubleshooting
+
+- **No "Start Multiplayer" button:** run `Check Version.bat`. If it says the mod isn't installed, run `Install.bat` again with the game closed.
+- **A friend can't connect:**
+  1. Check that the IP is the host's `100.…` Tailscale address and the port is `26950`.
+  2. Check that both PCs show as connected in Tailscale.
+  3. Check the host's firewall: open **Windows Security → Firewall & network protection → Allow an app through firewall**, find **hollow_knight**, and tick both boxes.
+- **"Username already in use":** every player needs a different name.
+- **Enemies don't get more health, or items aren't shared:** the host needs **Options → Mods → HKMP → Client Settings → Full Synchronisation** turned on. It's on by default.
+- **Something else went wrong:** send the file `ModLog.txt` from `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight` to whoever set this up.
+- **Keep `HkmpMod.GlobalSettings.json`** in that same folder. It holds your player key, which is how the host's world recognises your character.
+
+## Status and known issues
+
+- Tested on one PC with two game windows (host and joiner):
+  - joining
+  - the shared world state
+  - live movement
+  - `/coop`
+  - enemy health scaling turning on
+  - the hidden joiner save
+- **Not yet tested in a real session:** picking up a shared item, such as Cornifer's map or Vengeful Spirit. Please report how it goes.
+- After a teammate dies, you may see a leftover copy of their knight, with no name, where they died. It's a display glitch in HKMP.
+
+---
+
+## For developers
+
+This repository holds the installer, the build scripts and the source changes as patches. The patches are against:
+
+- **HKMP** commit `b20abb3` ([Extremelyd1/HKMP](https://github.com/Extremelyd1/HKMP), LGPL-2.1)
+- **Hollow Knight Modding API** tag `1.5.78.11833-77` ([hk-modding/api](https://github.com/hk-modding/api), MIT)
+
+They're rebuilt for game version 1.5.68.11808. Original game files are never part of this repository.
+
+**Get the sources.** Run this from the repository root:
+
+```powershell
+git clone https://github.com/Extremelyd1/HKMP.git HKMP
+git -C HKMP checkout -b coop b20abb3
+git -C HKMP apply ../patches/hkmp-coop.patch
+
+git clone https://github.com/hk-modding/api.git api
+git -C api checkout -b coop-1.5.68 1.5.78.11833-77
+git -C api apply ../patches/modding-api-coop.patch
+```
+
+**Set up the game files.** Use the original, unmodded `hollow_knight_Data\Managed` folder from game 1.5.68.11808:
+- Copy everything in it into `api\Vanilla\` and into `build\Managed\`.
+- Copy `HKMP\HKMP\LocalBuildProperties_example.props` to `LocalBuildProperties.props`.
+- Set `<References>` in that file to the full path of `build\Managed`.
+
+**Build.** You need the .NET SDK. Then run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build_all.ps1
+```
+
+This builds the API, then HKMP, then the friend package in `dist\`. It also refreshes `patches\`. Add `-Install -GamePath "<game folder>"` to install the result into a game (close the game first).
+
+**Other tools:**
+- `tools/make_coop_mapping.py` regenerates `HKMP/Resource/save-data.json`: it decides which save fields are shared. Its input is upstream's copy of that file: `git -C HKMP show b20abb3:HKMP/Resource/save-data.json`.
+- `package/` holds the installer (`scripts/coop.ps1`) and the friend guide that goes into the zip.
+
+## Credits
+
+- HKMP by Extremelyd1 and contributors (LGPL-2.1)
+- Hollow Knight Modding API by the hk-modding team (MIT)
+- Hollow Knight is made by Team Cherry. This project is not affiliated with Team Cherry.

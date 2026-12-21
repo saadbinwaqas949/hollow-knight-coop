@@ -1,0 +1,4 @@
+# Patches must stay byte-for-byte as generated, or git apply fails
+*.patch -text
+# Windows batch files need CRLF
+*.bat text eol=crlf

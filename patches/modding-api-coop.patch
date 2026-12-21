@@ -1,0 +1,69 @@
+diff --git a/Assembly-CSharp/Assembly-CSharp.csproj b/Assembly-CSharp/Assembly-CSharp.csproj
+index 337c16c..6953031 100644
+--- a/Assembly-CSharp/Assembly-CSharp.csproj
++++ b/Assembly-CSharp/Assembly-CSharp.csproj
+@@ -1,4 +1,4 @@
+-﻿<Project Sdk="Microsoft.NET.Sdk">
++<Project Sdk="Microsoft.NET.Sdk">
+     <PropertyGroup>
+         <RootNamespace>Modding</RootNamespace>
+         <AssemblyName>Assembly-CSharp.mm</AssemblyName>
+@@ -45,11 +45,11 @@
+         <Copy SkipUnchangedFiles="true" SourceFiles="$(TargetDir)Assembly-CSharp-patched.dll" DestinationFiles="$(TargetDir)Assembly-CSharp.dll" />
+ 
+         <Delete Condition="Exists('MONOMODDED_Assembly-CSharp.dll')" Files="MONOMODDED_Assembly-CSharp.dll" />
+-        <Exec WorkingDirectory="@(BuildDir)" Command="$(Mono) MonoMod.exe Assembly-CSharp.dll" />
++        <Exec WorkingDirectory="@(BuildDir)" Command="$(Mono) &quot;$(TargetDir)MonoMod.exe&quot; Assembly-CSharp.dll" />
+ 
+         <!-- Generate Hooks !-->
+-        <Exec Condition="!Exists('$(TargetDir)MMHOOK_Assembly-CSharp.dll')" WorkingDirectory="@(BuildDir)" Command="$(Mono) MonoMod.RuntimeDetour.HookGen.exe --private Assembly-CSharp.dll" />
+-        <Exec Condition="!Exists('$(TargetDir)MMHOOK_Playmaker.dll')" WorkingDirectory="@(BuildDir)" Command="$(Mono) MonoMod.RuntimeDetour.HookGen.exe --private PlayMaker.dll" />
++        <Exec Condition="!Exists('$(TargetDir)MMHOOK_Assembly-CSharp.dll')" WorkingDirectory="@(BuildDir)" Command="$(Mono) &quot;$(TargetDir)MonoMod.RuntimeDetour.HookGen.exe&quot; --private Assembly-CSharp.dll" />
++        <Exec Condition="!Exists('$(TargetDir)MMHOOK_Playmaker.dll')" WorkingDirectory="@(BuildDir)" Command="$(Mono) &quot;$(TargetDir)MonoMod.RuntimeDetour.HookGen.exe&quot; --private PlayMaker.dll" />
+     </Target>
+ 
+     <Target Name="SetupExamples" AfterTargets="PostBuildEvent" Condition="'$(SetupExamples)' == 'true'">
+diff --git a/Assembly-CSharp/Logger.cs b/Assembly-CSharp/Logger.cs
+index 6e1f4f7..73a2d9f 100644
+--- a/Assembly-CSharp/Logger.cs
++++ b/Assembly-CSharp/Logger.cs
+@@ -38,9 +38,22 @@ namespace Modding
+ 
+             string current = Path.Combine(Application.persistentDataPath, "ModLog.txt");
+ 
+-            BackupLog(current, OldLogDir);
+-            
+-            var fs = new FileStream(current, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
++            FileStream fs;
++            try
++            {
++                BackupLog(current, OldLogDir);
++                fs = new FileStream(current, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
++            }
++            catch (IOException)
++            {
++                // Co-op build: another copy of the game is already running and holds ModLog.txt (for example when
++                // testing two players on one PC), so this copy writes its own log file instead of failing to start.
++                current = Path.Combine(
++                    Application.persistentDataPath,
++                    $"ModLog {DateTime.Now:HH-mm-ss} {Guid.NewGuid().ToString("N").Substring(0, 4)}.txt"
++                );
++                fs = new FileStream(current, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
++            }
+             
+             lock (Locker) 
+                 Writer = new StreamWriter(fs, Encoding.UTF8) { AutoFlush = true };
+diff --git a/Assembly-CSharp/ModHooksGlobalSettings.cs b/Assembly-CSharp/ModHooksGlobalSettings.cs
+index 12ab9fc..ed4c1f6 100644
+--- a/Assembly-CSharp/ModHooksGlobalSettings.cs
++++ b/Assembly-CSharp/ModHooksGlobalSettings.cs
+@@ -70,7 +70,8 @@ namespace Modding
+         ///     Determines the strategy used for preloading game objects.
+         /// </summary>
+         [JsonConverter(typeof(StringEnumConverter))]
+-        public PreloadMode PreloadMode = PreloadMode.RepackAssets;
++        // Co-op build for game 1.5.68.11808: the bundled typetree dump targets 1.5.78, so default to the version-independent full-scene preloader.
++        public PreloadMode PreloadMode = PreloadMode.FullScene;
+ 
+         /// <summary>
+         ///     Maximum number of days to preserve modlogs for.
