@@ -75,7 +75,7 @@ Your own save slots are never used while you're in someone else's world. The gam
 ## While you play
 
 - **Chat:** press **T**, type, press **Enter**.
-- **`/coop`** in chat shows how many players are in your room and how much damage enemies take right now.
+- **Commands:** see *Chat commands* below. The most useful one is **`/coop`**: it shows how many players are in your room and how much extra health enemies have right now.
 - **Map:** open it to see everyone's head in their colour, with their name under it. You don't need the Wayward Compass. Your own head shows too.
 - **Head colour:** every player gets a different one automatically. To pick your own, type `/coop colour red` in chat (red, orange, yellow, green, cyan, blue, purple, pink, white or auto), or use **Options → Mods → HKMP → Head colour**. Your choice is remembered.
 - **Boss arenas:** if the gates are already shut when you arrive, walk into the gate to go through and join the fight. It only lets you in, never out.
@@ -83,6 +83,57 @@ Your own save slots are never used while you're in someone else's world. The gam
 - **Enemy health (host only):** type `/set enemyhp 100` for +100% per extra player, `/set enemyhp 0` to turn it off, or `/set enemyhp` to see the current value. You can also change it in **Options → Mods → HKMP → Server Settings**.
 - **PvP:** `/set pvp true` lets players hurt each other. It's off by default.
 - **Back up the world:** the host should copy their save now and then. It lives in `%USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight`, where `user1.dat` is slot 1, `user2.dat` is slot 2, and so on.
+
+## Chat commands
+
+Press **T** to open the chat, type a command and press **Enter**. Words in `<angle brackets>` are what you fill in. Words in `[square brackets]` are optional.
+
+**Admin** commands only work for the host and for players the host has authorized with `/auth`. The host is authorized automatically.
+
+### For everyone
+
+| Command | What it does |
+| --- | --- |
+| `/coop` | Shows how many players are in your room and how much extra health enemies have because of it. |
+| `/coop colour <colour>` | Changes your head colour, which also changes your name and your head on the map. The colours are `red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, `pink`, `white`, or `auto` (any colour nobody else has). It's remembered for next time. `/coop color` also works. |
+| `/skin <colour>` | The same as `/coop colour`. It also accepts a number if someone has installed custom skin packs. |
+| `/list` | Lists everyone who is online. |
+| `/team <name>` | Joins a team: `None`, `Moss`, `Hive`, `Grimm` or `Lifeblood`. Only matters for PvP, and only works when the host has turned teams on (`/set teams true`). |
+| `/addon <enable\|disable\|list> [name]` | Turns HKMP add-on mods on or off. You only need this if you've installed extra HKMP add-ons, which this package doesn't include. |
+
+### Admin: game settings (`/set`)
+
+`/set <setting>` shows the current value, and `/set <setting> <value>` changes it. Everyone gets the change right away, and the host's game remembers it.
+
+| Command | Default | What it does |
+| --- | --- | --- |
+| `/set enemyhp <0-200>` | `60` | Extra enemy and boss health for every extra player in the room, in percent. `100` means double health with 2 players, `0` turns scaling off. Also: `enemyhealth`, `hpscaling`. |
+| `/set pvp <true\|false>` | `false` | Lets players hurt each other. |
+| `/set bodydamage <true\|false>` | `true` | With PvP on, touching another player hurts like touching an enemy. |
+| `/set teams <true\|false>` | `false` | Lets players join teams with `/team`. Players on the same team can't hurt each other. |
+| `/set globalmapicons <true\|false>` | `true` | Shows everyone's head on the map. Leave it on for co-op. |
+| `/set compassicon <true\|false>` | `false` | When `globalmapicons` is off, players only show on the map while wearing the Wayward Compass. |
+| `/set names <true\|false>` | `true` | Shows names above players' heads. |
+| `/set skins <true\|false>` | `true` | Allows head colours. Turning it off makes everyone white. |
+| `/set parries <true\|false>` | `true` | With PvP on, lets players parry each other's nail hits. |
+| `/set naildmg <number>` | `1` | PvP only: how many masks a nail hit takes from another player. The spells and nail arts have their own settings: `vsdmg`, `shadesouldmg`, `ddivedmg`, `ddarkdmg`, `wraithsdmg`, `shriekdmg`, `greatslashdmg`, `dashslashdmg`, `cyclonedmg`, `elegydmg`, `sporeshroomdmg`, `dungshroomdmg`, `thornsdmg`, `sharpshadowdmg`. |
+
+You can also change all of these in **Options → Mods → HKMP → Server Settings** while hosting.
+
+### Admin: managing players
+
+| Command | What it does |
+| --- | --- |
+| `/announce <message>` | Shows a message to everyone. |
+| `/kick <name>` | Disconnects a player. They can rejoin. |
+| `/ban <name>` | Bans a player's key so they can't rejoin. `/unban <key>` lifts it. |
+| `/banip <name or IP>` | Bans a player's IP address. `/unbanip <IP>` lifts it. |
+| `/auth <name>` | Lets a player use the admin commands. `/deauth <name>` takes that away. |
+| `/whitelist on` / `off` | When the whitelist is on, only players on it can join. |
+| `/whitelist add <name>` / `remove <name>` | Adds or removes a player. If the player is offline, their name goes on a "pre-list" and gets added when they join. |
+| `/whitelist prelist` | Shows the names waiting on the pre-list. |
+| `/whitelist clear [prelist]` | Empties the whitelist, or only the pre-list. |
+| `/copysave <from> <to>` | Copies one player's character progress (bench, health, charms and so on) onto another player, then disconnects the second player so it loads when they rejoin. Use it if someone has to play with a new player key. Both players must be online. |
 
 ## What is shared
 

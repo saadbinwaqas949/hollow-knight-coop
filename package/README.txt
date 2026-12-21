@@ -108,6 +108,51 @@ The host can also type these in the chat:
   /set pvp true       lets players hurt each other (off by default)
 
 
+CHAT COMMANDS
+-------------
+Press T, type the command, press Enter. <...> = fill in, [...] = optional.
+"Admin" commands work for the host (automatic) and players given /auth.
+
+Everyone:
+  /coop                  players in your room and current enemy health bonus
+  /coop colour <colour>  your head colour: red orange yellow green cyan blue
+                         purple pink white auto (remembered for next time)
+  /skin <colour>         same as /coop colour
+  /list                  who is online
+  /team <name>           None, Moss, Hive, Grimm or Lifeblood (PvP teams, only
+                         when the host turned teams on)
+  /addon <enable|disable|list> [name]   only for extra HKMP add-on mods
+
+Admin, settings ("/set <name>" shows the value, "/set <name> <value>" sets it):
+  /set enemyhp <0-200>   extra enemy HP % per extra player in the room (60)
+  /set pvp true|false    players can hurt each other (false)
+  /set bodydamage t|f    with PvP, touching a player hurts (true)
+  /set teams true|false  allow /team (false)
+  /set globalmapicons t|f  everyone's head on the map (true, keep it on)
+  /set compassicon t|f   if globalmapicons is off: only with Wayward Compass
+  /set names true|false  names above heads (true)
+  /set skins true|false  head colours (true)
+  /set parries t|f       with PvP, parry nail hits (true)
+  /set naildmg <n>       PvP masks per nail hit (1); spells and nail arts have
+                         their own: vsdmg shadesouldmg ddivedmg ddarkdmg
+                         wraithsdmg shriekdmg greatslashdmg dashslashdmg
+                         cyclonedmg elegydmg sporeshroomdmg dungshroomdmg
+                         thornsdmg sharpshadowdmg
+
+Admin, players:
+  /announce <message>    message to everyone
+  /kick <name>           disconnect a player (they can rejoin)
+  /ban <name>            ban a player's key; /unban <key> undoes it
+  /banip <name or IP>    ban an IP address; /unbanip <IP> undoes it
+  /auth <name>           give admin commands; /deauth <name> takes them away
+  /whitelist on|off      only whitelisted players can join
+  /whitelist add|remove <name>   (offline names go on a pre-list)
+  /whitelist prelist     show the pre-list
+  /whitelist clear [prelist]     empty the whitelist (or only the pre-list)
+  /copysave <from> <to>  copy one player's character onto another (both
+                         online; the second is disconnected to reload it)
+
+
 WHAT IS SHARED
 --------------
 Shared with everyone (if one player picks it up, everybody has it):
