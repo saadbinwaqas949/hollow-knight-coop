@@ -16,6 +16,15 @@ This co-op build adds:
   * Enemy HP scaling: enemies and bosses get +60% health for every extra player
     in the same room (adjustable, see SETTINGS). Damage you take is unchanged.
   * Normal deaths: you respawn at your own bench and leave a shade behind.
+  * Head colours: every player gets a different coloured head automatically
+    (red, orange, yellow, green...), and their name above it has the same colour.
+  * Map heads with names: open the map to see every player's head in their
+    colour with their name under it, with or without the Wayward Compass. Your
+    own head shows too.
+  * Arena gates don't lock you out: if a fight already started and the gates
+    are shut, walk into the gate and you go through to join your team.
+  * The host's game saves by itself about 20 seconds after shared progress, so
+    a crash or a quit doesn't lose it.
 
 
 BEFORE YOU START
@@ -62,6 +71,11 @@ Back up that save now and then (see TROUBLESHOOTING for where saves are).
 
 Chat: press T.
 
+Head colour: Options > Mods > HKMP > "Head colour", or type in the chat:
+  /coop colour red     (red, orange, yellow, green, cyan, blue, purple, pink,
+                        white, or auto)
+Your choice is remembered for next time. "Automatic" picks one nobody has.
+
 
 CONNECTING OVER THE INTERNET
 ----------------------------
@@ -96,13 +110,14 @@ The host can also type these in the chat:
 
 WHAT IS SHARED
 --------------
-Shared with everyone:
+Shared with everyone (if one player picks it up, everybody has it):
   abilities (dash, claw, wings, crystal heart, tear, shade cloak...), spells,
   nail arts, the Dream Nail, masks and mask shards, soul vessels and fragments,
   nail upgrades, owned charms, charm notches, keys, Pale Ore, Rancid Eggs,
   relics, maps, map pins and markers, the lantern, the tram pass, the Hunter's
   Journal, Grubfather and Seer rewards, Kingsoul pieces, and the whole world:
-  opened doors and shortcuts, levers, defeated bosses, stag stations, tolls...
+  opened doors and shortcuts, levers, broken walls, chests (like the one with the
+  City Crest), NPC gifts, defeated bosses, stag stations, tolls...
 Personal:
   geo, current health and soul, equipped charms, your bench (respawn point),
   your shade, and where you are.
@@ -122,6 +137,10 @@ TROUBLESHOOTING
   hollow_knight.exe in Windows Firewall, and see CONNECTING above (Tailscale is
   the most reliable).
 * "Username already in use": every player needs a different username.
+* Updating to a new co-op package: everyone installs the new one. Progress is
+  kept: the host's save slot and your own character carry over.
+* Stuttering: this package logs far less and does less work per frame than
+  the first one. If someone still stutters, they should send their ModLog.txt.
 * Saves and logs are in:
     %USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight
   (user1.dat is save slot 1, and so on). If something goes wrong, send
